@@ -1,390 +1,701 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>The Alternate Effect</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0d12">
+<title>The Alternate Effect</title>
+<meta name="theme-color" content="#fbf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="avatar.jpg">
 <link rel="apple-touch-icon" href="avatar.jpg">
 <meta property="og:title" content="The Alternate Effect">
-<meta property="og:description" content="One decision. One different world. Alternate-timeline Shorts every week.">
+<meta property="og:description" content="One decision. One different world. Bite-sized “What if…?” science shorts every week.">
 <meta property="og:image" content="https://alternateeffect.pages.dev/og.jpg">
 <meta property="og:url" content="https://alternateeffect.pages.dev/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="One decision. One different world. Alternate-timeline Shorts from The Alternate Effect.">
+<meta name="description" content="Bite-sized “What if…?” science shorts from The Alternate Effect. Watch, pick a side, and comment your answer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+  // Apply a saved theme before first paint so the page never flashes the wrong colors.
+  try { const t = localStorage.getItem("ae-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <style>
-  /* Layout: one narrow column over the cracked-clock key art; the link list is a timeline rail
-     running from 4.6 billion years ago down to today, each card stamped with when its timeline splits. */
+  /* Tokens: warm cream by default, deep night in dark mode. Topic colors tag each episode. */
   :root {
-    --night: #0a0d12;
-    --panel: rgba(14, 17, 23, 0.78);
-    --panel-hover: rgba(24, 27, 34, 0.9);
-    --line: rgba(242, 179, 91, 0.28);
-    --fg: #f4ece0;
-    --muted: #b9ad9c;
-    --gold: #f2b35b;
-    --gold-hi: #ffe3a6;
-    --gold-lo: #c9822e;
-    --crimson: #c8242b;
-    --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
-    --label: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --bg: #fbf6ee;
+    --bg-soft: #f4ecdf;
+    --surface: #ffffff;
+    --ink: #1c1915;
+    --ink-2: #5e564b;
+    --line: rgba(28, 25, 21, 0.1);
+    --primary: #d23f2e;
+    --primary-hover: #b8321f;
+    --on-primary: #ffffff;
+    --gold: #e9a23b;
+    --gold-soft: rgba(233, 162, 59, 0.28);
+    --shadow: 0 1px 2px rgba(28, 25, 21, 0.06), 0 8px 24px rgba(28, 25, 21, 0.08);
+    --shadow-lg: 0 2px 4px rgba(28, 25, 21, 0.06), 0 18px 48px rgba(28, 25, 21, 0.16);
+    --blob-1: rgba(233, 162, 59, 0.35);
+    --blob-2: rgba(214, 69, 122, 0.18);
+    --blob-3: rgba(91, 91, 214, 0.16);
+    --space: #5048c8; --space-bg: rgba(80, 72, 200, 0.12);
+    --earth: #17845a; --earth-bg: rgba(23, 132, 90, 0.12);
+    --life: #c2541c; --life-bg: rgba(194, 84, 28, 0.12);
+    --you: #c0336b; --you-bg: rgba(192, 51, 107, 0.12);
+    --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    --radius: 20px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11131a; --bg-soft: #181b24; --surface: #1c2029;
+      --ink: #f5efe6; --ink-2: #aaa294; --line: rgba(245, 239, 230, 0.1);
+      --primary: #ff6a52; --primary-hover: #ff8470; --on-primary: #1a0c08;
+      --gold: #f2b35b; --gold-soft: rgba(242, 179, 91, 0.3);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.5);
+      --blob-1: rgba(242, 179, 91, 0.18); --blob-2: rgba(255, 106, 82, 0.14); --blob-3: rgba(124, 116, 255, 0.18);
+      --space: #a7a1ff; --space-bg: rgba(167, 161, 255, 0.14);
+      --earth: #5fd6a2; --earth-bg: rgba(95, 214, 162, 0.13);
+      --life: #ffa36b; --life-bg: rgba(255, 163, 107, 0.13);
+      --you: #ff8ab8; --you-bg: rgba(255, 138, 184, 0.13);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11131a; --bg-soft: #181b24; --surface: #1c2029;
+    --ink: #f5efe6; --ink-2: #aaa294; --line: rgba(245, 239, 230, 0.1);
+    --primary: #ff6a52; --primary-hover: #ff8470; --on-primary: #1a0c08;
+    --gold: #f2b35b; --gold-soft: rgba(242, 179, 91, 0.3);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.5);
+    --blob-1: rgba(242, 179, 91, 0.18); --blob-2: rgba(255, 106, 82, 0.14); --blob-3: rgba(124, 116, 255, 0.18);
+    --space: #a7a1ff; --space-bg: rgba(167, 161, 255, 0.14);
+    --earth: #5fd6a2; --earth-bg: rgba(95, 214, 162, 0.13);
+    --life: #ffa36b; --life-bg: rgba(255, 163, 107, 0.13);
+    --you: #ff8ab8; --you-bg: rgba(255, 138, 184, 0.13);
     color-scheme: dark;
   }
+
   * { box-sizing: border-box; }
-  html { background: var(--night); }
-  body { margin: 0; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); }
   body {
-    background: var(--night);
-    color: var(--fg);
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--body);
     font-size: 16px;
-    line-height: 1.45;
-    min-height: 100%;
-    position: relative;
+    line-height: 1.55;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  .art {
-    position: fixed;
-    inset: 0;
-    background: url("bg.jpg") center top / cover no-repeat;
-    filter: saturate(1.05);
-    z-index: 0;
-  }
-  .art::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(10, 13, 18, 0.35) 0%, rgba(10, 13, 18, 0.82) 38%, var(--night) 78%);
-  }
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 560px;
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  .container {
+    width: 100%;
+    max-width: 1180px;
     margin: 0 auto;
-    padding-block: 40px 56px;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+  }
+  @media (min-width: 720px) { .container { padding-left: 32px; padding-right: 32px; } }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  .topbar.scrolled { border-bottom-color: var(--line); }
+  .topbar .container { display: flex; align-items: center; gap: 12px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.2px; margin-right: auto; min-width: 0; }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold-soft); flex: none; }
+  .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav { display: none; gap: 4px; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink-2); padding: 8px 12px; border-radius: 999px; transition: color 0.15s ease, background 0.15s ease; }
+  .nav a:hover { color: var(--ink); background: var(--bg-soft); }
+  @media (min-width: 760px) { .nav { display: flex; } }
+  .icon-btn {
+    width: 40px; height: 40px; flex: none; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--line); cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .icon-btn:hover { background: var(--bg-soft); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .theme-icon-dark { display: none; }
+  :root[data-theme="dark"] .theme-icon-dark { display: block; }
+  :root[data-theme="dark"] .theme-icon-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-icon-dark { display: block; }
+    :root:not([data-theme="light"]) .theme-icon-light { display: none; }
   }
 
-  /* Profile */
-  .profile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-  .avatar {
-    width: 112px; height: 112px; border-radius: 50%;
-    border: 2px solid var(--gold);
-    box-shadow: 0 0 0 6px rgba(242, 179, 91, 0.12), 0 12px 40px rgba(0, 0, 0, 0.6);
-    object-fit: cover;
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent); }
+  .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+  .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink-2); transform: translateY(-1px); }
+  .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
+  /* Hero */
+  .hero { position: relative; padding: 40px 0 56px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(40% 45% at 15% 30%, var(--blob-1), transparent 70%),
+      radial-gradient(35% 40% at 85% 20%, var(--blob-2), transparent 70%),
+      radial-gradient(40% 40% at 70% 85%, var(--blob-3), transparent 70%);
+  }
+  .hero .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .hero { padding: 72px 0 88px; } .hero .container { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; } }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px 6px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    font-size: 14px; font-weight: 600; color: var(--ink-2);
+    max-width: 100%;
+  }
+  .eyebrow > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .pulse { flex: none; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 50%, transparent); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   h1 {
-    margin: 6px 0 0;
+    margin: 20px 0 16px;
     font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(34px, 9vw, 46px);
-    line-height: 1;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--gold-lo) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-weight: 800;
+    font-size: clamp(40px, 10vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
-  .handle { font-family: var(--label); font-weight: 600; letter-spacing: 1.5px; color: var(--muted); font-size: 15px; }
-  .tagline { margin: 0; max-width: 34ch; color: var(--fg); font-size: 17px; }
-  .tagline strong { color: var(--gold); font-weight: 600; }
+  .mark { background: linear-gradient(transparent 62%, var(--gold-soft) 62%); padding: 0 0.06em; border-radius: 4px; }
+  .lede { margin: 0; font-size: clamp(17px, 2.4vw, 20px); color: var(--ink-2); max-width: 36ch; text-wrap: pretty; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .stats li { display: flex; flex-direction: column; }
+  .stats b { font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .stats span { font-size: 14px; color: var(--ink-2); }
 
-  .follow {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    margin-top: 6px;
-    padding: 13px 22px;
-    border-radius: 999px;
-    background: var(--crimson);
-    color: #fff;
-    text-decoration: none;
-    font-family: var(--label);
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    box-shadow: 0 8px 28px rgba(200, 36, 43, 0.35);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  /* Fanned stack of the three newest covers */
+  .fan { position: relative; height: 330px; max-width: 340px; width: 100%; margin: 0 auto; }
+  @media (min-width: 900px) { .fan { height: 480px; max-width: 420px; } }
+  .fan a {
+    position: absolute; top: 50%; left: 50%;
+    width: 42%; aspect-ratio: 9 / 16;
+    border-radius: 22px; overflow: hidden; background: #000;
+    box-shadow: var(--shadow-lg); border: 4px solid var(--surface);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
   }
-  .follow svg { width: 20px; height: 20px; }
-  .follow:hover { transform: translateY(-1px); box-shadow: 0 10px 34px rgba(200, 36, 43, 0.5); }
+  .fan a img { width: 100%; height: 100%; object-fit: cover; }
+  .fan a:nth-child(1) { transform: translate(-100%, -46%) rotate(-9deg); }
+  .fan a:nth-child(2) { transform: translate(0%, -46%) rotate(8deg); }
+  .fan a:nth-child(3) { z-index: 2; transform: translate(-50%, -54%) rotate(0deg); width: 50%; }
+  .fan:hover a:nth-child(1) { transform: translate(-108%, -48%) rotate(-12deg); }
+  .fan:hover a:nth-child(2) { transform: translate(8%, -48%) rotate(11deg); }
+  .fan a:nth-child(3):hover { transform: translate(-50%, -57%) scale(1.02); }
+  .fan .tag {
+    position: absolute; left: 10px; top: 10px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--primary); color: var(--on-primary);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+  }
 
-  .socials { display: flex; gap: 12px; justify-content: center; margin-top: 4px; }
-  .socials a {
-    width: 46px; height: 46px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--panel); border: 1px solid var(--line); color: var(--gold);
-    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-  }
-  .socials a:hover { border-color: var(--gold); background: var(--panel-hover); transform: translateY(-1px); }
-  .socials svg { width: 22px; height: 22px; }
+  /* Section headings */
+  section { padding: 56px 0; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 6vw, 44px); letter-spacing: -0.03em; line-height: 1.05; }
+  .sub { margin: 6px 0 0; color: var(--ink-2); }
 
-  /* Timeline */
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  h2 {
-    margin: 0;
-    font-family: var(--label);
-    font-weight: 600;
-    font-size: 15px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--gold);
+  /* Controls */
+  .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  @media (min-width: 900px) { .controls { flex-direction: row; align-items: center; } }
+  .search { position: relative; display: block; }
+  @media (min-width: 900px) { .search { flex: 0 1 300px; } }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-2); pointer-events: none; }
+  .search input {
+    width: 100%; height: 46px; padding: 0 16px 0 42px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 16px; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .scale { font-family: var(--label); font-size: 13px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-
-  .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: flex; flex-direction: column; gap: 12px; }
-  .timeline::before {
-    content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px;
-    background: linear-gradient(180deg, var(--gold-lo), var(--gold) 50%, var(--crimson));
-    border-radius: 2px;
-  }
-  .timeline li { position: relative; }
-  .timeline li::before {
-    content: ""; position: absolute; left: -21px; top: 62px; width: 12px; height: 12px; border-radius: 50%;
-    background: var(--night); border: 2px solid var(--gold);
-  }
-  .timeline li.now::before { border-color: var(--crimson); background: var(--crimson); }
-
-  .card {
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    grid-template-rows: auto 1fr auto;
-    column-gap: 14px;
-    row-gap: 4px;
-    padding: 10px 14px 10px 10px;
-    border-radius: 14px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--fg);
-    text-decoration: none;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
-  }
-  .thumb {
-    grid-row: 1 / -1;
-    position: relative;
-    width: 76px;
-    aspect-ratio: 9 / 16;
-    max-width: 100%;
-    border-radius: 9px;
-    overflow: hidden;
-    background: #000;
-    align-self: start;
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
-  .card:hover .thumb img { transform: scale(1.05); }
-  .play {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: 30px; height: 30px; border-radius: 50%;
-    background: rgba(10, 13, 18, 0.62); border: 1.5px solid var(--gold-hi);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .play::after { content: ""; margin-left: 3px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--gold-hi); }
-  .card:hover { background: var(--panel-hover); border-color: var(--gold); transform: translateX(2px); }
-  .when { display: flex; align-self: end; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
-  .num {
-    font-family: var(--display);
-    font-size: 30px;
-    line-height: 1;
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.5px;
-  }
-  .unit { font-family: var(--label); font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .search input::placeholder { color: var(--ink-2); }
+  .search input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; flex: 1; }
+  .chips::-webkit-scrollbar { display: none; }
+  @media (min-width: 720px) { .chips { margin: 0; padding: 2px; flex-wrap: wrap; overflow: visible; } }
   .chip {
-    margin-left: auto;
-    font-family: var(--label); font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
-    padding: 3px 9px; border-radius: 999px;
-    color: var(--night); background: var(--gold);
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    height: 40px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .q { font-size: 17px; font-weight: 500; line-height: 1.3; min-width: 0; text-wrap: balance; }
-  .go { align-self: start; }
-  .go { color: var(--gold); font-family: var(--label); font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  .chip:hover { border-color: var(--ink-2); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip .n { font-size: 12px; opacity: 0.6; font-weight: 700; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); flex: none; align-self: flex-start; }
+  .seg button { border: 0; background: transparent; height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 
-  /* Pick a side (comment prompt carried over from the old site's poll) */
-  .side {
-    display: flex; flex-direction: column; gap: 12px;
-    padding: 18px 16px; border-radius: 14px;
-    background: var(--panel); border: 1px solid var(--line);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  /* Episode grid */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
+  @media (min-width: 1180px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .era {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 12px;
+    font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em;
   }
-  .side-cover { position: relative; display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
-  .side-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; transition: transform 0.25s ease; }
-  .side-cover:hover img { transform: scale(1.03); }
-  .side-cover .play { width: 46px; height: 46px; }
-  .side-cover .play::after { border-width: 9px 0 9px 15px; }
-  .side .ask { margin: 0; font-family: var(--display); font-size: 24px; line-height: 1.12; letter-spacing: 0.3px; text-transform: uppercase; text-wrap: balance; }
-  .side .ask span { color: var(--gold); }
-  .picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .picks li {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border-radius: 10px;
-    border: 1px solid rgba(244, 236, 224, 0.14);
-    font-weight: 500;
+  .era:first-child { margin-top: 0; }
+  .era::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .era small { font-family: var(--body); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+  .ep { display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0; }
+  .ep-media {
+    position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius); overflow: hidden;
+    background: var(--bg-soft); box-shadow: var(--shadow);
+    transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease;
   }
-  .picks b { font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--gold); min-width: 1.2em; }
-  .side .go-btn {
-    align-self: flex-start;
+  .ep-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s cubic-bezier(.2,.8,.2,1); }
+  .ep-media::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); }
+  .ep:hover .ep-media { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .ep:hover .ep-media img { transform: scale(1.05); }
+  .badges { position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 6px; }
+  .topic {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92); color: #1c1915;
+    font-size: 12px; font-weight: 700; backdrop-filter: blur(6px);
+  }
+  .flag { padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--gold); color: #1c1915; white-space: nowrap; }
+  .flag.new { background: var(--primary); color: var(--on-primary); }
+  .stamp { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4); }
+  .stamp b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 5vw, 30px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .stamp span { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; opacity: 0.88; }
+  .play {
+    position: absolute; z-index: 1; left: 50%; top: 50%;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); color: #1c1915;
+    display: flex; align-items: center; justify-content: center;
+    transform: translate(-50%, -50%) scale(0.8); opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .play svg { width: 22px; height: 22px; margin-left: 3px; }
+  .ep:hover .play, .ep:focus-visible .play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .ep-title { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.3; text-wrap: pretty; }
+  @media (min-width: 640px) { .ep-title { font-size: 16px; } }
+  .ep-meta { margin-top: -6px; font-size: 13px; color: var(--ink-2); }
+  .empty { grid-column: 1 / -1; padding: 48px 16px; text-align: center; color: var(--ink-2); border: 1px dashed var(--line); border-radius: var(--radius); }
+  .empty b { display: block; font-family: var(--display); font-size: 22px; color: var(--ink); margin-bottom: 4px; }
+
+  .t-space { color: var(--space); } .t-earth { color: var(--earth); } .t-life { color: var(--life); } .t-you { color: var(--you); }
+
+  /* How it works */
+  .steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+  .steps li { padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+  .steps .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; margin-bottom: 14px; }
+  .steps h3 { margin: 0 0 4px; font-family: var(--display); font-size: 21px; letter-spacing: -0.01em; }
+  .steps p { margin: 0; color: var(--ink-2); }
+
+  /* Pick a side */
+  .poll {
+    display: grid; gap: 24px; padding: 20px; border-radius: 28px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  @media (min-width: 760px) { .poll { grid-template-columns: 220px 1fr; gap: 36px; padding: 28px; align-items: center; } }
+  .poll-cover { position: relative; display: block; aspect-ratio: 9 / 16; max-height: 360px; border-radius: 18px; overflow: hidden; background: #000; }
+  @media (max-width: 759px) { .poll-cover { aspect-ratio: 16 / 10; } .poll-cover img { object-position: center 40%; } }
+  .poll-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .poll-cover .play { opacity: 1; transform: translate(-50%, -50%); }
+  .poll .kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--primary); }
+  .poll h3 { margin: 6px 0 18px; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 4.6vw, 32px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .options { display: grid; gap: 10px; }
+  .option {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    padding: 14px 16px; border-radius: 16px; text-align: left;
+    background: var(--bg); border: 2px solid var(--line); cursor: pointer;
+    font-weight: 600; transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+  .option:hover { border-color: var(--ink-2); transform: translateX(2px); }
+  .option .letter { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-soft); font-family: var(--display); font-weight: 800; }
+  .option[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+  .option[aria-pressed="true"] .letter { background: var(--primary); color: var(--on-primary); }
+  .poll-after { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .poll-after p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  /* Follow band */
+  .follow-band {
+    position: relative; overflow: hidden; text-align: center;
+    padding: 48px 20px; border-radius: 32px;
+    background: var(--ink); color: var(--bg);
+  }
+  .follow-band::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(50% 80% at 20% 0%, rgba(233, 162, 59, 0.35), transparent 70%), radial-gradient(50% 80% at 90% 100%, rgba(210, 63, 46, 0.35), transparent 70%);
+  }
+  .follow-band > * { position: relative; }
+  .follow-band img { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px; box-shadow: 0 0 0 4px rgba(242, 179, 91, 0.35); }
+  .follow-band h2 { color: inherit; }
+  .follow-band p { margin: 10px auto 24px; max-width: 40ch; opacity: 0.75; }
+  .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .social {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 16px; border-radius: 999px;
-    border: 1px solid var(--gold); color: var(--gold); text-decoration: none;
-    font-family: var(--label); font-weight: 600; font-size: 15px; letter-spacing: 1px; text-transform: uppercase;
+    min-height: 46px; padding: 10px 18px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+    color: inherit; text-decoration: none; font-weight: 700; font-size: 15px;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
-  .side .go-btn:hover { background: var(--gold); color: var(--night); }
-  .side .fine { margin: 0; font-size: 14px; color: var(--muted); }
+  :root[data-theme="dark"] .social { background: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.14); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .social { background: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.14); } }
+  .social:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.18); }
+  .social svg { width: 20px; height: 20px; }
 
-  .closing {
-    text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    padding-top: 6px;
+  footer { padding: 32px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--ink-2); font-size: 14px; }
+  footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { text-decoration: none; font-weight: 600; }
+  footer a:hover { color: var(--ink); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+  .ep:focus-visible { outline: none; }
+  .ep:focus-visible .ep-media { outline: 3px solid var(--gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
   }
-  .closing p { margin: 0; color: var(--muted); max-width: 38ch; }
-  .closing .big { font-family: var(--display); font-size: 26px; letter-spacing: 0.5px; color: var(--fg); text-transform: uppercase; }
-  .closing .big span { color: var(--gold); }
-  footer { text-align: center; font-family: var(--label); font-size: 13px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-
-  a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div class="art" aria-hidden="true"></div>
-
-<main class="wrap">
-  <header class="profile">
-    <img class="avatar" src="avatar.jpg" alt="The Alternate Effect logo: a cracked gold clock">
-    <h1>The Alternate Effect</h1>
-    <div class="handle">@THEALTERNATEEFFECT</div>
-    <p class="tagline">One decision. One different world. <strong>Pick a side</strong> in every timeline.</p>
-    <a class="follow" href="https://www.instagram.com/thealternateeffect/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
-      Follow on Instagram
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="The Alternate Effect, back to top">
+      <img src="avatar.jpg" alt="" width="36" height="36">
+      <span>The Alternate Effect</span>
     </a>
-    <nav class="socials" aria-label="The Alternate Effect on social media">
-      <a href="https://www.instagram.com/thealternateeffect/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://www.facebook.com/thealternateeffect" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@thealternateeffect" target="_blank" rel="noopener" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.5c0 3.4-2.5 5.9-5.8 5.9-3.2 0-5.6-2.4-5.6-5.5 0-3.4 2.9-5.9 6.5-5.4v2.8c-.4-.1-.7-.2-1.1-.2-1.5 0-2.6 1.1-2.6 2.6s1.1 2.6 2.6 2.6c1.6 0 2.7-1.1 2.7-3V3h3.3z"/></svg>
-      </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#episodes">Episodes</a>
+      <a href="#how">How it works</a>
+      <a href="#pick">Pick a side</a>
     </nav>
-  </header>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark mode">
+      <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn-primary btn-sm" href="https://www.instagram.com/thealternateeffect/" target="_blank" rel="noopener">Follow</a>
+  </div>
+</header>
 
-  <section aria-labelledby="tl-head">
-    <div class="section-head">
-      <h2 id="tl-head">Choose a timeline</h2>
-      <span class="scale">Deep past → today</span>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div>
+        <span class="eyebrow"><span class="pulse" aria-hidden="true"></span><span id="latest-label">New episode every few days</span></span>
+        <h1 id="hero-title">What if <span class="mark">one thing</span> changed?</h1>
+        <p class="lede">Bite-sized science shorts about the worlds that almost were. Watch in under a minute, then pick your side.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" id="watch-latest" href="#episodes" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            Watch the latest
+          </a>
+          <a class="btn btn-ghost" href="#episodes">Browse all episodes</a>
+        </div>
+        <ul class="stats">
+          <li><b id="stat-count">42</b><span>episodes</span></li>
+          <li><b>4.6B</b><span>years of timelines</span></li>
+          <li><b>&lt;1 min</b><span>each</span></li>
+        </ul>
+      </div>
+      <div class="fan" id="fan" aria-label="Newest episodes"></div>
     </div>
-    <ol class="timeline" id="timeline"></ol>
   </section>
 
-  <section aria-labelledby="side-head" class="side">
-    <h2 id="side-head">Pick a side</h2>
-    <a class="side-cover" href="https://www.facebook.com/reel/1478165194049025/" target="_blank" rel="noopener" aria-label="Watch the Zheng He episode on Facebook">
-      <img src="covers/Db_7EBxCJ2V.jpg" alt="Cover of the Zheng He treasure fleet episode" width="270" height="480" loading="lazy">
-      <span class="play"></span>
-    </a>
-    <p class="ask">If the Ming kept its Treasure Fleet sailing after 1433, <span>who reaches the Americas first?</span></p>
-    <ul class="picks">
-      <li><b>A</b> The Ming Dynasty, across the Pacific</li>
-      <li><b>B</b> Western Europe, as it really happened</li>
-      <li><b>C</b> Both at once, with early Pacific trade</li>
-    </ul>
-    <a class="go-btn" href="https://www.facebook.com/reel/1478165194049025/" target="_blank" rel="noopener">Watch &amp; comment A, B or C →</a>
-    <p class="fine">Answers live in the comments on the episode.</p>
+  <section id="episodes" aria-labelledby="ep-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="ep-title">Choose a timeline</h2>
+          <p class="sub" id="ep-sub">Every episode, from the newest to the deep past.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="search">
+          <span class="sr-only">Search episodes</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search: moon, sleep, Jupiter…" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+        <div class="seg" role="group" aria-label="Sort episodes">
+          <button type="button" data-sort="new" aria-pressed="true">Newest</button>
+          <button type="button" data-sort="time" aria-pressed="false">Deep past first</button>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
   </section>
 
-  <section class="closing">
-    <div class="big">New timelines <span>every week</span></div>
-    <p>Every episode ends with a choice. Watch, then comment your side.</p>
+  <section id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p class="sub">Three steps, about a minute.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><div class="ico" style="background: var(--space-bg)" aria-hidden="true">🎬</div><h3>Watch</h3><p>Every short asks one “what if” and follows it all the way, using real science.</p></li>
+        <li><div class="ico" style="background: var(--life-bg)" aria-hidden="true">🤔</div><h3>Pick a side</h3><p>Each episode ends with a choice. Would you press the button? Crawl or stay?</p></li>
+        <li><div class="ico" style="background: var(--you-bg)" aria-hidden="true">💬</div><h3>Comment</h3><p>Drop your answer in the comments and see which timeline everyone else picked.</p></li>
+      </ol>
+    </div>
   </section>
 
-  <footer>© 2026 The Alternate Effect</footer>
+  <section id="pick" aria-labelledby="pick-title">
+    <div class="container">
+      <div class="poll">
+        <a class="poll-cover" href="https://www.facebook.com/reel/1478165194049025/" target="_blank" rel="noopener" aria-label="Watch the Zheng He episode on Facebook">
+          <img src="covers/Db_7EBxCJ2V.jpg" alt="Cover of the Zheng He treasure fleet episode" width="270" height="480" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
+        </a>
+        <div>
+          <span class="kicker" id="pick-title">Pick a side</span>
+          <h3>If the Ming kept its Treasure Fleet sailing after 1433, who reaches the Americas first?</h3>
+          <div class="options" id="options" role="group" aria-label="Your answer">
+            <button class="option" type="button" data-pick="A" aria-pressed="false"><span class="letter">A</span>The Ming Dynasty, across the Pacific</button>
+            <button class="option" type="button" data-pick="B" aria-pressed="false"><span class="letter">B</span>Western Europe, as it really happened</button>
+            <button class="option" type="button" data-pick="C" aria-pressed="false"><span class="letter">C</span>Both at once, with early Pacific trade</button>
+          </div>
+          <div class="poll-after">
+            <p id="poll-msg">Tap your answer, then make it official in the comments.</p>
+            <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/reel/1478165194049025/" target="_blank" rel="noopener">Watch &amp; comment →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="follow-title">
+    <div class="container">
+      <div class="follow-band">
+        <img src="avatar.jpg" alt="" width="72" height="72">
+        <h2 id="follow-title">Never miss a timeline</h2>
+        <p>New “what if” shorts drop every few days. Follow along wherever you scroll.</p>
+        <div class="socials">
+          <a class="social" href="https://www.instagram.com/thealternateeffect/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+          <a class="social" href="https://www.facebook.com/thealternateeffect" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>
+            Facebook
+          </a>
+          <a class="social" href="https://www.tiktok.com/@thealternateeffect" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.5c0 3.4-2.5 5.9-5.8 5.9-3.2 0-5.6-2.4-5.6-5.5 0-3.4 2.9-5.9 6.5-5.4v2.8c-.4-.1-.7-.2-1.1-.2-1.5 0-2.6 1.1-2.6 2.6s1.1 2.6 2.6 2.6c1.6 0 2.7-1.1 2.7-3V3h3.3z"/></svg>
+            TikTok
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer>
+  <div class="container">
+    <span>© 2026 The Alternate Effect · One decision. One different world.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
 <script>
-  // Ordered by when each timeline splits from ours. Links open each reel on Facebook, or on Instagram where there's no Facebook link yet (cover images are named by Instagram shortcode).
-  const TIMELINES = [
-    { num: "4.6", unit: "billion years ago", q: "What if Jupiter had ignited into a star?", url: "https://www.facebook.com/reel/1414255537325677/", img: "covers/DdpjSjYFQ_4.jpg", top: true },
-    { num: "4.5", unit: "billion years ago", q: "What if Earth had rings like Saturn?", url: "https://www.facebook.com/reel/1922076762034025/", img: "covers/DdhxR11gQz2.jpg" },
-    { num: "4.5", unit: "billion years ago", q: "Was Earth's water cooked from rock?", url: "https://www.instagram.com/reel/DfzvJ7WjaGH/", img: "covers/DfzvJ7WjaGH.jpg" },
-    { num: "2.4", unit: "billion years ago", q: "What if the Great Oxidation never happened?", url: "https://www.facebook.com/reel/1390878889364984/", img: "covers/Dd4rz44DvGp.jpg", top: true },
-    { num: "375", unit: "million years ago", q: "What if the first fish never crawled onto land?", url: "https://www.facebook.com/reel/2608374456277905/", img: "covers/DekV4H7GzcR.jpg" },
-    { num: "200", unit: "million years ago", q: "What if Pangaea never broke apart?", url: "https://www.instagram.com/reel/DewdyqyjSLo/", img: "covers/DewdyqyjSLo.jpg" },
-    { num: "66", unit: "million years ago", q: "Why humans wouldn't exist without that asteroid", url: "https://www.facebook.com/reel/4575996602678983/", img: "covers/DcSACzmDW1d.jpg" },
-    { num: "40,000", unit: "years ago", q: "What if the Neanderthals never died out?", url: "https://www.facebook.com/reel/28377318601970178/", img: "covers/DeXMvXmCVA-.jpg", top: true },
-    { num: "15,000", unit: "years ago", q: "What if wolves never became dogs?", url: "https://www.facebook.com/reel/1177360448577977/", img: "covers/DemKoqbiTMC.jpg" },
-    { num: "23.5°", unit: "today", q: "What if Earth stood perfectly upright?", url: "https://www.facebook.com/reel/1162983689727104/", img: "covers/DeZgZSGjHIM.jpg", now: true },
-    { num: "½ G", unit: "today", q: "What if Earth's gravity were cut in half?", url: "https://www.facebook.com/reel/1094396649965620/", img: "covers/DeeqEyfASnv.jpg", now: true },
-    { num: "Tonight", unit: "", q: "What if the Moon vanished tonight?", url: "https://www.facebook.com/reel/903635452703656/", img: "covers/DehH8_qCJgI.jpg", now: true },
-    { num: "M20", unit: "today", q: "What if a magnitude 20 earthquake hit?", url: "https://www.instagram.com/reel/Deuv-Wsj6Eh/", img: "covers/quake.jpg", now: true },
-    { num: "0%", unit: "salt", q: "What if the oceans had no salt?", url: "https://www.instagram.com/reel/DerifO6j7CO/", img: "covers/DerifO6j7CO.jpg", now: true },
-    { num: "1 sec", unit: "without spin", q: "What if Earth stopped spinning for 1 second?", url: "https://www.instagram.com/reel/DezClLmjJKD/", img: "covers/DezClLmjJKD.jpg", now: true },
-    { num: "4 cm", unit: "a year, reversed", q: "What if the Moon crashed into Earth?", url: "https://www.instagram.com/reel/De1ghwsCD0O/", img: "covers/De1ghwsCD0O.jpg", now: true },
-    { num: "100,000", unit: "mph", q: "What if you fell into Jupiter?", url: "https://www.instagram.com/reel/De9m6RHAcXR/", img: "covers/De9m6RHAcXR.jpg", now: true },
-    { num: "1 year", unit: "off-world", q: "You must live on another planet for 1 year. Choose wisely.", url: "https://www.instagram.com/reel/DfAISNZDSMm/", img: "covers/DfAISNZDSMm.jpg", now: true },
-    { num: "2×", unit: "oxygen", q: "What if Earth's oxygen doubled?", url: "https://www.instagram.com/reel/DfCYgmHCch0/", img: "covers/DfCYgmHCch0.jpg", now: true },
-    { num: "3×", unit: "the pressure", q: "What if humans lived underwater?", url: "https://www.instagram.com/reel/DfE9RPNiaHy/", img: "covers/DfE9RPNiaHy.jpg", now: true },
-    { num: "0 sec", unit: "pass", q: "What if you could stop time?", url: "https://www.instagram.com/reel/DfHv1YqGrLQ/", img: "covers/DfHv1YqGrLQ.jpg", now: true },
-    { num: "8 legs", unit: "asleep", q: "What if spiders dream?", url: "https://www.instagram.com/reel/DfM5iiVMUG4/", img: "covers/DfM5iiVMUG4.jpg", now: true },
-    { num: "Mach 10", unit: "", q: "What if you dropped a metal rod from space?", url: "https://www.instagram.com/reel/DfPlGFwmAVL/", img: "covers/DfPlGFwmAVL.jpg", now: true },
-    { num: "1 in 4", unit: "brain cells", q: "Before your first breath, your brain fought itself", url: "https://www.instagram.com/reel/DfUnxfNgunL/", img: "covers/DfUnxfNgunL.jpg", now: true },
-    { num: "400", unit: "tons falling", q: "What if the space station fell to Earth?", url: "https://www.instagram.com/reel/DfZcwMdiMHy/", img: "covers/DfZcwMdiMHy.jpg", now: true },
-    { num: "8B", unit: "people", q: "What if all 8 billion people jumped at once?", url: "https://www.instagram.com/reel/DffB2hxAleg/", img: "covers/DffB2hxAleg.jpg", now: true },
-    { num: "1 tsp", unit: "billions of tons", q: "What if a teaspoon of neutron star landed on Earth?", url: "https://www.instagram.com/reel/DfhfuiTlLjU/", img: "covers/DfhfuiTlLjU.jpg", now: true },
-    { num: "600,000", unit: "lives a year", q: "What if every mosquito disappeared?", url: "https://www.instagram.com/reel/DfmblpTD82g/", img: "covers/DfmblpTD82g.jpg", now: true },
-    { num: "2,000", unit: "km tall", q: "What if you were 2,000 km tall?", url: "https://www.instagram.com/reel/DfpVBFejffi/", img: "covers/DfpVBFejffi.jpg", now: true },
-    { num: "10", unit: "hour years", q: "A birthday every 10 hours on TOI-561 b", url: "https://www.instagram.com/reel/Dfr51ozoR9C/", img: "covers/Dfr51ozoR9C.jpg", now: true },
-    { num: "1st", unit: "sip", q: "Why your first coffee tasted like dirt", url: "https://www.instagram.com/reel/Df2Or_5GfOP/", img: "covers/Df2Or_5GfOP.jpg", now: true },
-    { num: "1,800", unit: "km/h winds", q: "What if you fell into Saturn?", url: "https://www.instagram.com/reel/Df49yGZDDH2/", img: "covers/Df49yGZDDH2.jpg", now: true },
-    { num: "7", unit: "hours of oxygen", q: "What if your tether snapped on a spacewalk?", url: "https://www.instagram.com/reel/Df90hM5AaA9/", img: "covers/Df90hM5AaA9.jpg", now: true },
-    { num: "0", unit: "meals a day", q: "What if you could live on sunlight?", url: "https://www.instagram.com/reel/DgC-E7QAb0v/", img: "covers/DgC-E7QAb0v.jpg", now: true },
-    { num: "99.9999%", unit: "empty", q: "What if you squeezed out all your empty space?", url: "https://www.instagram.com/reel/DgIV-n_CiOg/", img: "covers/DgIV-n_CiOg.jpg", now: true, top: true },
-    { num: "12", unit: "color cells", q: "What if you had the eyes of a mantis shrimp?", url: "https://www.instagram.com/reel/DgK2w-onJoU/", img: "covers/DgK2w-onJoU.jpg", now: true },
-    { num: "+8", unit: "hours a day", q: "Would you press it? You'd never need to sleep again", url: "https://www.instagram.com/reel/DgN4viFjrjD/", img: "covers/DgN4viFjrjD.jpg", now: true },
-    { num: "2×", unit: "every second", q: "Hold it and your gold doubles every second", url: "https://www.instagram.com/reel/DgQHOIaitAG/", img: "covers/DgQHOIaitAG.jpg", now: true },
-    { num: "0", unit: "pain", q: "Would you press it? You'd never feel pain again", url: "https://www.instagram.com/reel/DgU_pQxGVg9/", img: "covers/DgU_pQxGVg9.jpg", now: true },
-    { num: "100", unit: "people live it", q: "Would you press it? You'd never forget anything", url: "https://www.instagram.com/reel/DgcxdbyoRW0/", img: "covers/DgcxdbyoRW0.jpg", now: true },
-    { num: "Au", unit: "inside you", q: "Where were your atoms made?", url: "https://www.instagram.com/reel/DgiB7SLDwdY/", img: "covers/DgiB7SLDwdY.jpg", now: true },
-    { num: "1 phone", unit: "goes home", q: "What if your phone went back to where it came from?", url: "https://www.instagram.com/reel/DgnCKJ0MIX6/", img: "covers/DgnCKJ0MIX6.jpg", now: true, isNew: true },
+  // Episodes in timeline order (deep past → today). `date` is the post date; `cat` is the topic filter.
+  // Links open each reel on Facebook, or on Instagram where there's no Facebook link yet.
+  // Cover images are named by Instagram shortcode.
+  const EPISODES = [
+    { num: "4.6", unit: "billion years ago", q: "What if Jupiter had ignited into a star?", url: "https://www.facebook.com/reel/1414255537325677/", img: "covers/DdpjSjYFQ_4.jpg", date: "2026-09-24", cat: "space", top: true },
+    { num: "4.5", unit: "billion years ago", q: "What if Earth had rings like Saturn?", url: "https://www.facebook.com/reel/1922076762034025/", img: "covers/DdhxR11gQz2.jpg", date: "2026-09-20", cat: "space" },
+    { num: "4.5", unit: "billion years ago", q: "Was Earth's water cooked from rock?", url: "https://www.instagram.com/reel/DfzvJ7WjaGH/", img: "covers/DfzvJ7WjaGH.jpg", date: "2026-11-16", cat: "earth" },
+    { num: "2.4", unit: "billion years ago", q: "What if the Great Oxidation never happened?", url: "https://www.facebook.com/reel/1390878889364984/", img: "covers/Dd4rz44DvGp.jpg", date: "2026-09-29", cat: "earth", top: true },
+    { num: "375", unit: "million years ago", q: "What if the first fish never crawled onto land?", url: "https://www.facebook.com/reel/2608374456277905/", img: "covers/DekV4H7GzcR.jpg", date: "2026-10-16", cat: "life" },
+    { num: "200", unit: "million years ago", q: "What if Pangaea never broke apart?", url: "https://www.instagram.com/reel/DewdyqyjSLo/", img: "covers/DewdyqyjSLo.jpg", date: "2026-10-21", cat: "earth" },
+    { num: "66", unit: "million years ago", q: "Why humans wouldn't exist without that asteroid", url: "https://www.facebook.com/reel/4575996602678983/", img: "covers/DcSACzmDW1d.jpg", date: "2026-08-21", cat: "life" },
+    { num: "40,000", unit: "years ago", q: "What if the Neanderthals never died out?", url: "https://www.facebook.com/reel/28377318601970178/", img: "covers/DeXMvXmCVA-.jpg", date: "2026-10-11", cat: "life", top: true },
+    { num: "15,000", unit: "years ago", q: "What if wolves never became dogs?", url: "https://www.facebook.com/reel/1177360448577977/", img: "covers/DemKoqbiTMC.jpg", date: "2026-10-17", cat: "life" },
+    { num: "23.5°", unit: "tilt", q: "What if Earth stood perfectly upright?", url: "https://www.facebook.com/reel/1162983689727104/", img: "covers/DeZgZSGjHIM.jpg", date: "2026-10-12", cat: "earth" },
+    { num: "½ G", unit: "gravity", q: "What if Earth's gravity were cut in half?", url: "https://www.facebook.com/reel/1094396649965620/", img: "covers/DeeqEyfASnv.jpg", date: "2026-10-14", cat: "earth" },
+    { num: "Tonight", unit: "", q: "What if the Moon vanished tonight?", url: "https://www.facebook.com/reel/903635452703656/", img: "covers/DehH8_qCJgI.jpg", date: "2026-10-15", cat: "space" },
+    { num: "M20", unit: "earthquake", q: "What if a magnitude 20 earthquake hit?", url: "https://www.instagram.com/reel/Deuv-Wsj6Eh/", img: "covers/quake.jpg", date: "2026-10-20", cat: "earth" },
+    { num: "0%", unit: "salt", q: "What if the oceans had no salt?", url: "https://www.instagram.com/reel/DerifO6j7CO/", img: "covers/DerifO6j7CO.jpg", date: "2026-10-19", cat: "earth" },
+    { num: "1 sec", unit: "without spin", q: "What if Earth stopped spinning for 1 second?", url: "https://www.instagram.com/reel/DezClLmjJKD/", img: "covers/DezClLmjJKD.jpg", date: "2026-10-22", cat: "earth" },
+    { num: "4 cm", unit: "a year, reversed", q: "What if the Moon crashed into Earth?", url: "https://www.instagram.com/reel/De1ghwsCD0O/", img: "covers/De1ghwsCD0O.jpg", date: "2026-10-23", cat: "space" },
+    { num: "100,000", unit: "mph", q: "What if you fell into Jupiter?", url: "https://www.instagram.com/reel/De9m6RHAcXR/", img: "covers/De9m6RHAcXR.jpg", date: "2026-10-26", cat: "space" },
+    { num: "1 year", unit: "off-world", q: "You must live on another planet for 1 year. Choose wisely.", url: "https://www.instagram.com/reel/DfAISNZDSMm/", img: "covers/DfAISNZDSMm.jpg", date: "2026-10-27", cat: "space" },
+    { num: "2×", unit: "oxygen", q: "What if Earth's oxygen doubled?", url: "https://www.instagram.com/reel/DfCYgmHCch0/", img: "covers/DfCYgmHCch0.jpg", date: "2026-10-28", cat: "earth" },
+    { num: "3×", unit: "the pressure", q: "What if humans lived underwater?", url: "https://www.instagram.com/reel/DfE9RPNiaHy/", img: "covers/DfE9RPNiaHy.jpg", date: "2026-10-29", cat: "you" },
+    { num: "0 sec", unit: "pass", q: "What if you could stop time?", url: "https://www.instagram.com/reel/DfHv1YqGrLQ/", img: "covers/DfHv1YqGrLQ.jpg", date: "2026-10-30", cat: "you" },
+    { num: "8 legs", unit: "asleep", q: "What if spiders dream?", url: "https://www.instagram.com/reel/DfM5iiVMUG4/", img: "covers/DfM5iiVMUG4.jpg", date: "2026-11-01", cat: "life" },
+    { num: "Mach 10", unit: "impact", q: "What if you dropped a metal rod from space?", url: "https://www.instagram.com/reel/DfPlGFwmAVL/", img: "covers/DfPlGFwmAVL.jpg", date: "2026-11-02", cat: "space" },
+    { num: "1 in 4", unit: "brain cells", q: "Before your first breath, your brain fought itself", url: "https://www.instagram.com/reel/DfUnxfNgunL/", img: "covers/DfUnxfNgunL.jpg", date: "2026-11-04", cat: "you" },
+    { num: "400", unit: "tons falling", q: "What if the space station fell to Earth?", url: "https://www.instagram.com/reel/DfZcwMdiMHy/", img: "covers/DfZcwMdiMHy.jpg", date: "2026-11-06", cat: "space" },
+    { num: "8B", unit: "people", q: "What if all 8 billion people jumped at once?", url: "https://www.instagram.com/reel/DffB2hxAleg/", img: "covers/DffB2hxAleg.jpg", date: "2026-11-08", cat: "earth" },
+    { num: "1 tsp", unit: "billions of tons", q: "What if a teaspoon of neutron star landed on Earth?", url: "https://www.instagram.com/reel/DfhfuiTlLjU/", img: "covers/DfhfuiTlLjU.jpg", date: "2026-11-09", cat: "space" },
+    { num: "600,000", unit: "lives a year", q: "What if every mosquito disappeared?", url: "https://www.instagram.com/reel/DfmblpTD82g/", img: "covers/DfmblpTD82g.jpg", date: "2026-11-11", cat: "life" },
+    { num: "2,000", unit: "km tall", q: "What if you were 2,000 km tall?", url: "https://www.instagram.com/reel/DfpVBFejffi/", img: "covers/DfpVBFejffi.jpg", date: "2026-11-12", cat: "you" },
+    { num: "10", unit: "hour years", q: "A birthday every 10 hours on TOI-561 b", url: "https://www.instagram.com/reel/Dfr51ozoR9C/", img: "covers/Dfr51ozoR9C.jpg", date: "2026-11-13", cat: "space" },
+    { num: "1st", unit: "sip", q: "Why your first coffee tasted like dirt", url: "https://www.instagram.com/reel/Df2Or_5GfOP/", img: "covers/Df2Or_5GfOP.jpg", date: "2026-11-17", cat: "you" },
+    { num: "1,800", unit: "km/h winds", q: "What if you fell into Saturn?", url: "https://www.instagram.com/reel/Df49yGZDDH2/", img: "covers/Df49yGZDDH2.jpg", date: "2026-11-18", cat: "space" },
+    { num: "7", unit: "hours of oxygen", q: "What if your tether snapped on a spacewalk?", url: "https://www.instagram.com/reel/Df90hM5AaA9/", img: "covers/Df90hM5AaA9.jpg", date: "2026-11-20", cat: "space" },
+    { num: "0", unit: "meals a day", q: "What if you could live on sunlight?", url: "https://www.instagram.com/reel/DgC-E7QAb0v/", img: "covers/DgC-E7QAb0v.jpg", date: "2026-11-22", cat: "you" },
+    { num: "99.9999%", unit: "empty", q: "What if you squeezed out all your empty space?", url: "https://www.instagram.com/reel/DgIV-n_CiOg/", img: "covers/DgIV-n_CiOg.jpg", date: "2026-11-24", cat: "you", top: true },
+    { num: "12", unit: "color cells", q: "What if you had the eyes of a mantis shrimp?", url: "https://www.instagram.com/reel/DgK2w-onJoU/", img: "covers/DgK2w-onJoU.jpg", date: "2026-11-25", cat: "life" },
+    { num: "+8", unit: "hours a day", q: "Would you press it? You'd never need to sleep again", url: "https://www.instagram.com/reel/DgN4viFjrjD/", img: "covers/DgN4viFjrjD.jpg", date: "2026-11-26", cat: "you" },
+    { num: "2×", unit: "every second", q: "Hold it and your gold doubles every second", url: "https://www.instagram.com/reel/DgQHOIaitAG/", img: "covers/DgQHOIaitAG.jpg", date: "2026-11-27", cat: "you" },
+    { num: "0", unit: "pain", q: "Would you press it? You'd never feel pain again", url: "https://www.instagram.com/reel/DgU_pQxGVg9/", img: "covers/DgU_pQxGVg9.jpg", date: "2026-11-29", cat: "you" },
+    { num: "100", unit: "people live it", q: "Would you press it? You'd never forget anything", url: "https://www.instagram.com/reel/DgcxdbyoRW0/", img: "covers/DgcxdbyoRW0.jpg", date: "2026-12-02", cat: "you" },
+    { num: "Au", unit: "inside you", q: "Where were your atoms made?", url: "https://www.instagram.com/reel/DgiB7SLDwdY/", img: "covers/DgiB7SLDwdY.jpg", date: "2026-12-04", cat: "you" },
+    { num: "1 phone", unit: "goes home", q: "What if your phone went back to where it came from?", url: "https://www.instagram.com/reel/DgnCKJ0MIX6/", img: "covers/DgnCKJ0MIX6.jpg", date: "2026-12-06", cat: "earth" },
   ];
 
-  const list = document.getElementById("timeline");
-  for (const t of TIMELINES) {
-    const li = document.createElement("li");
-    if (t.now) li.className = "now";
-    const a = document.createElement("a");
-    a.className = "card";
-    a.href = t.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    const chip = t.isNew ? '<span class="chip">New</span>' : t.top ? '<span class="chip">Most watched</span>' : "";
-    a.setAttribute("aria-label", `${t.q} (watch on ${t.url.includes("instagram.com") ? "Instagram" : "Facebook"})`);
-    a.innerHTML =
-      `<span class="thumb"><img src="${t.img}" alt="" loading="lazy" width="270" height="480"><span class="play"></span></span>` +
-      `<span class="when"><span class="num">${t.num}</span>` +
-      (t.unit ? `<span class="unit">${t.unit}</span>` : "") + chip + `</span>` +
-      `<span class="q">${t.q}</span><span class="go">Watch →</span>`;
-    li.appendChild(a);
-    list.appendChild(li);
+  const TOPICS = {
+    space: { label: "Space", emoji: "🪐" },
+    earth: { label: "Earth", emoji: "🌍" },
+    life: { label: "Life", emoji: "🧬" },
+    you: { label: "You", emoji: "🧠" },
+  };
+  const ERAS = [
+    { test: /billion years ago/, label: "Billions of years ago", note: "Planets, rings and air" },
+    { test: /million years ago/, label: "Millions of years ago", note: "Fish, continents and dinosaurs" },
+    { test: /years ago/, label: "Thousands of years ago", note: "Neanderthals and wolves" },
+    { test: /./, label: "Today and tomorrow", note: "Our world, bent a little" },
+  ];
+  const eraOf = (e) => ERAS.find((r) => r.test.test(e.unit || "today"));
+  const platformOf = (url) => (url.includes("instagram.com") ? "Instagram" : "Facebook");
+  const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  EPISODES.forEach((e, i) => (e.order = i));
+  const byNewest = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order);
+  const newest = byNewest[0];
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+
+  // Hero: newest episode in front, the two before it fanned behind.
+  document.getElementById("stat-count").textContent = EPISODES.length;
+  document.getElementById("latest-label").textContent = `New ${fmtDate(newest.date)}: ${newest.q}`;
+  const watchLatest = document.getElementById("watch-latest");
+  watchLatest.href = newest.url;
+  watchLatest.setAttribute("aria-label", `Watch the latest episode: ${newest.q} (opens ${platformOf(newest.url)})`);
+  document.getElementById("fan").innerHTML = [byNewest[2], byNewest[1], byNewest[0]].map((e, i) =>
+    `<a href="${e.url}" target="_blank" rel="noopener" aria-label="${esc(e.q)} (watch on ${platformOf(e.url)})">` +
+    `<img src="${e.img}" alt="" width="270" height="480">` + (i === 2 ? '<span class="tag">New</span>' : "") + `</a>`
+  ).join("");
+
+  // Filters, search and sort.
+  const state = { cat: "all", q: "", sort: "new" };
+  const chips = document.getElementById("chips");
+  const counts = EPISODES.reduce((m, e) => ((m[e.cat] = (m[e.cat] || 0) + 1), m), {});
+  const chipDefs = [
+    { id: "all", label: "All", n: EPISODES.length },
+    ...Object.entries(TOPICS).map(([id, t]) => ({ id, label: `${t.emoji} ${t.label}`, n: counts[id] || 0 })),
+    { id: "top", label: "⭐ Most watched", n: EPISODES.filter((e) => e.top).length },
+  ];
+  chips.innerHTML = chipDefs.map((c) =>
+    `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${c.id === "all"}">${c.label}<span class="n">${c.n}</span></button>`
+  ).join("");
+  chips.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".chip"); if (!b) return;
+    state.cat = b.dataset.cat;
+    chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+    render();
+  });
+  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+    state.sort = b.dataset.sort;
+    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    render();
+  }));
+  document.getElementById("q").addEventListener("input", (ev) => { state.q = ev.target.value.trim().toLowerCase(); render(); });
+
+  const grid = document.getElementById("grid");
+  const sub = document.getElementById("ep-sub");
+  function card(e) {
+    const t = TOPICS[e.cat];
+    const flag = e === newest ? '<span class="flag new">New</span>' : e.top ? '<span class="flag">⭐ Popular</span>' : "";
+    return `<a class="ep" href="${e.url}" target="_blank" rel="noopener" aria-label="${esc(e.q)} (watch on ${platformOf(e.url)})">` +
+      `<div class="ep-media"><img src="${e.img}" alt="" loading="lazy" width="270" height="480">` +
+      `<div class="badges"><span class="topic"><span aria-hidden="true">${t.emoji}</span>${t.label}</span>${flag}</div>` +
+      `<span class="play" aria-hidden="true">${PLAY}</span>` +
+      `<div class="stamp"><b>${esc(e.num)}</b>${e.unit ? `<span>${esc(e.unit)}</span>` : ""}</div></div>` +
+      `<h3 class="ep-title">${esc(e.q)}</h3>` +
+      `<div class="ep-meta">${fmtDate(e.date)} · ${platformOf(e.url)}</div></a>`;
   }
+  function render() {
+    let list = state.sort === "new" ? byNewest : EPISODES;
+    if (state.cat === "top") list = list.filter((e) => e.top);
+    else if (state.cat !== "all") list = list.filter((e) => e.cat === state.cat);
+    if (state.q) list = list.filter((e) => `${e.q} ${e.num} ${e.unit} ${TOPICS[e.cat].label}`.toLowerCase().includes(state.q));
+    sub.textContent = list.length === EPISODES.length
+      ? (state.sort === "new" ? "Every episode, newest first." : "Every episode, from 4.6 billion years ago to today.")
+      : `Showing ${list.length} of ${EPISODES.length} episodes.`;
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty"><b>No timelines found</b>Try “moon”, “sleep” or “Jupiter”.</div>`;
+      return;
+    }
+    if (state.sort === "time") {
+      let html = "", last = null;
+      for (const e of list) {
+        const era = eraOf(e);
+        if (era !== last) { html += `<h3 class="era">${era.label} <small>${era.note}</small></h3>`; last = era; }
+        html += card(e);
+      }
+      grid.innerHTML = html;
+    } else {
+      grid.innerHTML = list.map(card).join("");
+    }
+  }
+  render();
+
+  // Pick a side: remembers this visitor's answer on this device only.
+  const options = document.getElementById("options");
+  const pollMsg = document.getElementById("poll-msg");
+  function choose(letter) {
+    options.querySelectorAll(".option").forEach((o) => o.setAttribute("aria-pressed", o.dataset.pick === letter));
+    if (letter) pollMsg.textContent = `You picked ${letter}. Now make it official in the comments!`;
+  }
+  options.addEventListener("click", (ev) => {
+    const o = ev.target.closest(".option"); if (!o) return;
+    choose(o.dataset.pick);
+    try { localStorage.setItem("ae-pick-zhenghe", o.dataset.pick); } catch (e) {}
+  });
+  try { const saved = localStorage.getItem("ae-pick-zhenghe"); if (saved) choose(saved); } catch (e) {}
+
+  // Theme toggle and the top bar's hairline once the page scrolls.
+  document.getElementById("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("ae-theme", root.dataset.theme); } catch (e) {}
+  });
+  const topbar = document.getElementById("topbar");
+  const onScroll = () => topbar.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 </script>
 
 </body>
